@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS users
 (
     id         BIGSERIAL PRIMARY KEY,
-    username   VARCHAR(255) NOT NULL,
+    username   VARCHAR(255) NOT NULL UNIQUE,
     email      VARCHAR(255) NOT NULL UNIQUE,
     password   TEXT         NOT NULL,
     role       VARCHAR(50)  NOT NULL DEFAULT 'user',
@@ -17,3 +17,8 @@ CREATE INDEX idx_users_created_at ON users (created_at);
 
 
 -- +migrate down
+DROP IF EXISTS INDEX idx_users_created_at;
+DROP IF EXISTS INDEX idx_users_role;
+DROP IF EXISTS INDEX idx_users_username;
+
+DROP IF EXISTS TABLE users;
