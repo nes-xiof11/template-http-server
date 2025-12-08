@@ -1,7 +1,7 @@
 package main
 
 import (
-	"buffalos/src/internal/configurations"
+	server "buffalos/src/internal/configurations"
 	"os"
 )
 
@@ -13,7 +13,7 @@ func main() {
 		} else if args[1] == "--version" || args[1] == "-v" {
 
 		} else if args[1] == "--run" || args[1] == "-r" {
-			configurations.Run()
+			server.Run()
 		}
 	}
 }
